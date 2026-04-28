@@ -1,0 +1,22 @@
+name: 'PR Branch Name Lint'
+description: 'Enforce branch naming conventions for Pull Requests'
+author: 'ollieb89'
+inputs:
+  regex:
+    description: 'Regex pattern to validate branch names against'
+    required: true
+    default: '^(feat|fix|docs|chore|refactor|test|ci)/[a-z0-9-]+$'
+  ignore-branches:
+    description: 'Comma-separated list of branches to ignore'
+    required: false
+    default: 'main,master,develop'
+  repo-token:
+    description: 'GitHub token'
+    required: false
+    default: ${{ github.token }}
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
+branding:
+  icon: 'git-branch'
+  color: 'blue'
